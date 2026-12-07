@@ -85,7 +85,7 @@ jobs:
           # dist:chrome runs the production build and zips it
           npm run dist:chrome
 
-          if [ -f "dist/dist-chrome.zip" ]; then
+          if [ -f "dist/oss-dist-chrome.zip" ]; then
             echo "Build successful."
           else
             echo "Error: Build artifact not found."
@@ -97,7 +97,7 @@ jobs:
         id: artifact
         run: |
           TAG_NAME="${{ steps.upstream.outputs.tag_name }}"
-          mv clients/apps/browser/dist/dist-chrome.zip "bitwarden-${TAG_NAME}.zip"
+          mv clients/apps/browser/dist/oss-dist-chrome.zip "bitwarden-${TAG_NAME}.zip"
           echo "path=bitwarden-${TAG_NAME}.zip" >> $GITHUB_OUTPUT
 
       - name: Create Release
